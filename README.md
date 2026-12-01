@@ -1,7 +1,7 @@
 # percy-selenium-dotnet
 ![Test](https://github.com/percy/percy-selenium-dotnet/workflows/Test/badge.svg)
 
-[Percy](https://percy.io) visual testing for .NET Selenium.
+[Percy](https://percy.io) visual testing for .NET Selenium projects.
 
 ## Development
 
