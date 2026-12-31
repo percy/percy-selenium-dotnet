@@ -240,9 +240,12 @@ namespace PercyIO.Selenium
                         "https://www.browserstack.com/docs/percy/migration/migrate-to-cli");
                     return CommitHealthcheck(gen, false);
                 }
-                else if (res.version[0] != '1')
+                string major = ((string) res.version).Split('.')[0];
+                if (major != "1" && major != "2")
                 {
-                    Log($"Unsupported Percy CLI version, {res.version}");
+                    Log($"Unsupported Percy CLI version, {res.version}. " +
+                        "This SDK supports Percy CLI 1.x and 2.x. " +
+                        "Update the Percy SDK or CLI. Snapshots are disabled.");
                     return CommitHealthcheck(gen, false);
                 }
                 else

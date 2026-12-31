@@ -147,7 +147,23 @@ namespace PercyIO.Selenium.Tests
             Percy.Snapshot(driver, "Snapshot 1");
             Percy.Snapshot(driver, "Snapshot 2");
 
-            Assert.Equal("[percy] Unsupported Percy CLI version, 0.0.1\n", Stdout());
+            Assert.Equal(
+                "[percy] Unsupported Percy CLI version, 0.0.1. " +
+                "This SDK supports Percy CLI 1.x and 2.x. " +
+                "Update the Percy SDK or CLI. Snapshots are disabled.\n",
+                Stdout()
+            );
+        }
+
+        [Fact]
+        public void PostsSnapshotsWhenCliReportsVersion2()
+        {
+            Request("/test/api/version", "2.0.0");
+
+            Percy.Snapshot(driver, "Snapshot 1");
+
+            Assert.DoesNotContain("Unsupported Percy CLI version", Stdout());
+            Assert.Contains("Snapshot found: Snapshot 1", Request("/test/logs").ToString());
         }
 
         [Fact]
