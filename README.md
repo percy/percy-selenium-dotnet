@@ -5,7 +5,7 @@
 
 ## Development
 
-Install/update `@percy/cli` dev dependency (requires Node 14+):
+Install/update `@percy/cli` dev dependency (CLI 1.x requires Node 14+, CLI 2.x requires Node 24+):
 
 ```sh-session
 $ npm install --save-dev @percy/cli
@@ -34,7 +34,7 @@ npm run test
 
 ## Installation
 
-npm install `@percy/cli` (requires Node 14+):
+npm install `@percy/cli` (CLI 1.x requires Node 14+, CLI 2.x requires Node 24+):
 
 ```sh-session
 $ npm install --save-dev @percy/cli

@@ -746,10 +746,27 @@ namespace PercyIO.Selenium.Tests
             Assert.Contains("no longer supported by this SDK", sw.ToString());
         }
 
-        [Fact]
-        public void Enabled_FalseWhenVersionNotOne()
+        [Theory]
+        [InlineData("1.33.2")]
+        [InlineData("2.0.0")]
+        [InlineData("2.0.0-beta.1")]
+        public void Enabled_TrueForSupportedCliVersions(string version)
         {
-            var mockHttp = HealthcheckHandler("{\"success\":true}", "0.42.0");
+            var mockHttp = HealthcheckHandler("{\"success\":true}", version);
+            Percy.setHttpClient(new HttpClient(mockHttp));
+
+            Assert.True(Percy.Enabled());
+        }
+
+        [Theory]
+        [InlineData("0.42.0")]
+        [InlineData("3.0.0")]
+        [InlineData("10.0.0")]
+        [InlineData("20.0.0")]
+        [InlineData("unknown")]
+        public void Enabled_FalseForUnsupportedCliVersions(string version)
+        {
+            var mockHttp = HealthcheckHandler("{\"success\":true}", version);
             Percy.setHttpClient(new HttpClient(mockHttp));
 
             var original = Console.Out;
@@ -758,7 +775,7 @@ namespace PercyIO.Selenium.Tests
             try { Assert.False(Percy.Enabled()); }
             finally { Console.SetOut(original); }
 
-            Assert.Contains("Unsupported Percy CLI version", sw.ToString());
+            Assert.Contains($"Unsupported Percy CLI version, {version}. ", sw.ToString());
         }
 
         [Fact]
