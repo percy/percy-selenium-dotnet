@@ -35,6 +35,8 @@ jobs:
         # push through the NuGet publish endpoint directly. The key is written
         # to a private header file by a shell builtin and read by curl, so it
         # never appears in any process's argument list.
+        # nuget.org also requires the X-NuGet-Protocol-Version header on pushes:
+        # https://learn.microsoft.com/en-us/nuget/api/nuget-protocols
         run: |
           umask 077
           header_file="$(mktemp)"
@@ -51,6 +53,7 @@ jobs:
               echo "Pushing $package (attempt $attempt)"
               status="$(curl --silent --show-error --connect-timeout 30 --max-time 300 -X PUT \
                 -H "@$header_file" \
+                -H "X-NuGet-Protocol-Version: 4.1.0" \
                 -F "package=@$package" \
                 -o "$body_file" -w '%{http_code}' \
                 "$NUGET_PUBLISH_URL")" || status=000
